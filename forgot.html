@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forgot Password</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+
+  display: flex;
+  flex-direction: column;   /* 👈 important change */
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🔥 Top Heading */
+.main-heading {
+  position: absolute;
+  top: 25px;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: clamp(24px, 4vw, 42px);  /* 👈 magic line */
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 3px 15px rgba(0,0,0,0.3);
+}
+
+/* Card */
+.container {
+  background: white;
+  padding: 45px 40px;
+  border-radius: 15px;
+  width: 420px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  text-align: center;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Heading */
+h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #4facfe;
+  box-shadow: 0 0 5px rgba(79,172,254,0.5);
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #4facfe, #00c6ff);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Link */
+a {
+  display: block;
+  margin-top: 15px;
+  color: #555;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+a:hover {
+  color: #4facfe;
+}
+
+/* Hidden */
+.hidden {
+  display: none;
+}
+
+/* Step animation */
+#step1, #step2, #step3 {
+  animation: slideIn 0.5s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.95);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+@keyframes slideIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ✅ Top Center Heading -->
+<h1 class="main-heading">Waste Management & Recycling Platform</h1>
+
+<div class="container">
+  <h2>Forgot Password</h2>
+
+  <!-- Step 1 -->
+  <div id="step1">
+    <input type="email" id="email" placeholder="Enter your email" required>
+    <button onclick="sendOTP()">Send OTP</button>
+  </div>
+
+  <!-- Step 2 -->
+  <div id="step2" class="hidden">
+    <input type="text" id="otp" placeholder="Enter OTP">
+    <button onclick="verifyOTP()">Verify OTP</button>
+  </div>
+
+  <!-- Step 3 -->
+  <div id="step3" class="hidden">
+    <input type="password" id="newPassword" placeholder="New Password">
+    <button onclick="resetPassword()">Reset Password</button>
+  </div>
+
+  <a href="login.html">← Back to Login</a>
+</div>
+
+<script>
+let generatedOTP = "";
+
+function sendOTP() {
+  const email = document.getElementById("email").value;
+
+  if(email === "") {
+    alert("Please enter email");
+    return;
+  }
+
+  generatedOTP = Math.floor(1000 + Math.random() * 9000);
+  alert("Your OTP is: " + generatedOTP);
+
+  document.getElementById("step1").classList.add("hidden");
+  document.getElementById("step2").classList.remove("hidden");
+}
+
+function verifyOTP() {
+  const otp = document.getElementById("otp").value;
+
+  if(otp == generatedOTP) {
+    alert("OTP Verified");
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step3").classList.remove("hidden");
+  } else {
+    alert("Invalid OTP");
+  }
+}
+
+function resetPassword() {
+  const newPassword = document.getElementById("newPassword").value;
+
+  if(newPassword === "") {
+    alert("Enter new password");
+    return;
+  }
+
+  alert("Password reset successful!");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

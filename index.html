@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Waste Management & Recycling Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-recycle"></i> E-Waste Hub
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                <li><a href="#about" onclick="showSection('about')">About E-Waste</a></li>
+                <li><a href="#pickup" onclick="showSection('pickup')">Schedule Pickup</a></li>
+                <li><a href="#sell" onclick="showSection('sell')">Sell Device</a></li>
+                <li><a href="#centers" onclick="showSection('centers')">Recycling Centers</a></li>
+                <li><a href="#rewards" onclick="showSection('rewards')">Rewards</a></li>
+                    <li id="loginMenu"><a href="#auth" onclick="showSection('auth')">Login/Register</a></li>
+                    <li id="adminMenu" style="display:none;"><a href="#admin" onclick="showSection('admin')">Admin Panel</a></li>
+
+<li id="userMenu" style="display:none;">
+    <a href="#">👤 <span id="username"></span></a>
+</li>
+
+<li id="logoutMenu" style="display:none;">
+    <a href="#" onclick="logout()">Logout</a>
+</li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home-section" class="section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Recycle Your E-Waste, Save the Earth 🌱</h1>
+                <p>Join us in creating a sustainable future by responsibly recycling your electronic waste</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSection('pickup')">Schedule Pickup</button>
+                    <button class="btn btn-secondary" onclick="showSection('centers')">Find Recycling Center</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-recycle"></i>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-truck"></i>
+                <h3>Free Pickup</h3>
+                <p>Schedule convenient pickup from your location</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-coins"></i>
+                <h3>Earn Rewards</h3>
+                <p>Get points for every device recycled</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-map-location-dot"></i>
+                <h3>Find Centers</h3>
+                <p>Locate nearby e-waste recycling centers</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-dollar-sign"></i>
+                <h3>Sell Devices</h3>
+                <p>Sell your old electronics for cash</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT E-WASTE SECTION -->
+    <section id="about-section" class="section">
+        <div class="container">
+            <h2>About E-Waste</h2>
+            <div class="about-content">
+                <div class="about-card">
+                    <h3>What is E-Waste?</h3>
+                    <p>E-waste (electronic waste) refers to discarded electrical or electronic devices. It includes computers, mobile phones, televisions, and other electronics that have reached the end of their useful life.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Harmful Effects</h3>
+                    <ul>
+                        <li>Contains toxic materials like mercury, lead, and cadmium</li>
+                        <li>Pollutes soil and groundwater</li>
+                        <li>Releases harmful gases when incinerated</li>
+                        <li>Threatens human health and ecosystems</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <h3>Recycling Benefits</h3>
+                    <ul>
+                        <li>Recovers valuable materials (gold, copper, aluminum)</li>
+                        <li>Reduces environmental pollution</li>
+                        <li>Saves energy and natural resources</li>
+                        <li>Creates jobs in recycling industry</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <h3>Safe Disposal Tips</h3>
+                    <ul>
+                        <li>Use certified e-waste recycling centers</li>
+                        <li>Back up data before recycling devices</li>
+                        <li>Separate batteries from devices</li>
+                        <li>Check for manufacturer take-back programs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PICKUP SECTION -->
+    <section id="pickup-section" class="section">
+        <div class="container">
+            <h2>Schedule E-Waste Pickup</h2>
+            <div class="form-container">
+                <form id="pickupForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="pickupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="pickupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="pickupPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="pickupAddress" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Device Type</label>
+                        <select id="deviceType" required>
+                            <option>Select Device</option>
+                            <option>Mobile Phone</option>
+                            <option>Laptop</option>
+                            <option>Desktop Computer</option>
+                            <option>Television</option>
+                            <option>Tablet</option>
+                            <option>Battery</option>
+                            <option>Other Electronics</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="quantity" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Pickup Date</label>
+                        <input type="date" id="pickupDate" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Schedule Pickup</button>
+                </form>
+            </div>
+            <div id="pickupHistory" class="pickup-history" style="display:none;">
+                <h3>Your Pickup History</h3>
+                <div id="pickupList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SELL DEVICE SECTION -->
+    <section id="sell-section" class="section">
+        <div class="container">
+            <h2>Sell Your Old Electronics</h2>
+            <div class="form-container">
+                <form id="sellForm">
+                    <div class="form-group">
+                        <label>Device Type</label>
+                        <select id="sellDeviceType" required>
+                            <option>Select Device</option>
+                            <option>Mobile Phone</option>
+                            <option>Laptop</option>
+                            <option>Desktop</option>
+                            <option>Tablet</option>
+                            <option>Camera</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Condition</label>
+                        <select id="deviceCondition" required>
+                            <option>Select Condition</option>
+                            <option>Excellent</option>
+                            <option>Good</option>
+                            <option>Fair</option>
+                            <option>Poor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="deviceDescription" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Price (₹)</label>
+                        <input type="number" id="devicePrice" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Image</label>
+                        <input type="file" id="deviceImage" accept="image/*" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">List for Sale</button>
+                </form>
+            </div>
+            <div id="availableDevices" class="devices-grid"></div>
+        </div>
+    </section>
+
+    <!-- RECYCLING CENTERS SECTION -->
+    <section id="centers-section" class="section">
+        <div class="container">
+            <h2>Find Recycling Centers Near You</h2>
+            <div id="mapContainer" class="map-container">
+                <div id="map"></div>
+            </div>
+            <div id="centersList" class="centers-list"></div>
+        </div>
+    </section>
+
+    <!-- REWARDS SECTION -->
+    <section id="rewards-section" class="section">
+        <div class="container">
+            <h2>Rewards & Points</h2>
+            <div class="rewards-dashboard">
+                <div class="points-card">
+                    <h3>Your Points</h3>
+                    <div class="points-display" id="pointsDisplay">0</div>
+                </div>
+                <div class="rewards-grid" id="rewardsGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUTH SECTION -->
+    <section id="auth-section" class="section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+                    <button class="tab-btn" onclick="switchAuthTab('register')">Register</button>
+                </div>
+                <!-- ADMIN SECTION -->
+<section id="admin-section" class="section">
+    <div class="container">
+        <h2>Admin Dashboard</h2>
+
+        <div class="admin-dashboard">
+            <div class="admin-card">
+                <h3>Total Users</h3>
+                <p id="totalUsers">0</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Total Pickups</h3>
+                <p id="totalPickups">0</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Devices Listed</h3>
+                <p id="totalDevices">0</p>
+            </div>
+        </div>
+
+        <h3>All Pickup Requests</h3>
+        <div id="adminPickupList"></div>
+
+        <h3>All Devices</h3>
+        <div id="adminDeviceList"></div>
+    </div>
+</section>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form active">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                          <button type="submit" class="btn btn-primary">Login</button>
+
+                    </div>
+                    <!-- 👇 Forgot Password link -->
+                     <div style="text-align: right; margin-bottom: 10px;">
+                     </div>
+                     <div class="forgot-link">
+        <a href="forgot.html">Forgot Password?</a>
+    </div>
+</form>
+             <!-- Register Form -->
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                       <input 
+  type="tel" 
+  id="registerPhone" 
+  maxlength="10" 
+  pattern="[6-9]{1}[0-9]{9}" 
+  placeholder="Enter 10 digit number"
+  required> 
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="registerAddress" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact-section" class="section">
+        <div class="container">
+            <h2>Contact & Support</h2>
+            <div class="contact-content">
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>support@ewastehuib.com</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone</h3>
+                    <p>+91-1234-567-890</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-comments"></i>
+                    <h3>Live Chat</h3>
+                    <p>Chat with us Monday-Friday 9AM-6PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>E-Waste Hub</h3>
+            <p>Recycle your electronics responsibly and help create a greener planet 🌱</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('about')">About</a></li>
+                <li><a href="#" onclick="showSection('pickup')">Pickup</a></li>
+                <li><a href="#" onclick="showSection('centers')">Centers</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p><i class="fas fa-envelope"></i> support@ewastehub.com</p>
+            <p><i class="fas fa-phone"></i> +91 1234567890</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-twitter"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 E-Waste Hub | All Rights Reserved</p>
+    </div>
+</footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

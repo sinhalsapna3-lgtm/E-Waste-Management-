@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - E-Waste Hub</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="admin-styles.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+<div class="admin-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-recycle"></i>
+            <h2>E-Waste Hub</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="#" class="menu-item active" onclick="showAdminSection('dashboard')">Dashboard</a>
+            <a href="#" class="menu-item" onclick="showAdminSection('pickups')">Pickups</a>
+            <a href="#" class="menu-item" onclick="showAdminSection('devices')">Devices</a>
+            <a href="#" class="menu-item" onclick="showAdminSection('centers')">Centers</a>
+            <a href="#" class="menu-item" onclick="showAdminSection('users')">Users</a>
+            <a href="#" class="menu-item" onclick="showAdminSection('reports')">Reports</a>
+        </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+
+        <!-- Top -->
+        <div class="admin-topbar">
+            <h1>Admin Panel</h1>
+            <button onclick="adminLogout()">Logout</button>
+        </div>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard-section" class="admin-section active">
+            <h2>Dashboard</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <p id="totalUsers">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Pickups</h3>
+                    <p id="totalPickups">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Completed Pickups</h3>
+                    <p id="completedPickups">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Devices</h3>
+                    <p id="devicesForSale">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PICKUPS -->
+        <section id="pickups-section" class="admin-section">
+            <h2>Pickups</h2>
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Device</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody id="pickupTable"></tbody>
+            </table>
+        </section>
+
+        <!-- DEVICES -->
+        <section id="devices-section" class="admin-section">
+            <h2>Devices</h2>
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>Device</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody id="deviceTable"></tbody>
+            </table>
+        </section>
+
+        <!-- USERS -->
+        <section id="users-section" class="admin-section">
+            <h2>Users</h2>
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                </tr>
+                </thead>
+                <tbody id="userTable"></tbody>
+            </table>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports-section" class="admin-section">
+            <h2>Reports</h2>
+            <div id="reportsContainer"></div>
+        </section>
+
+        <!-- CENTERS -->
+        <section id="centers-section" class="admin-section">
+            <h2>Recycling Centers</h2>
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Location</th>
+                    <th>Contact</th>
+                </tr>
+                </thead>
+                <tbody id="centerTable"></tbody>
+            </table>
+        </section>
+
+    </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
